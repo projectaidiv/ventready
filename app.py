@@ -17,7 +17,7 @@ st.markdown(f"""<style>
 .hero{{display:flex;gap:1rem;align-items:center;border-bottom:3px solid #26306B;padding-bottom:.9rem;margin-bottom:1rem}}
 .hero svg{{width:58px;height:58px;flex:none}} .hero h1{{color:#26306B;margin:0;padding:0;font-weight:800;font-size:1.8rem}} .hero p{{color:#515879;margin:0}}
 .verdict{{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,var(--c),var(--c2));border-radius:20px;padding:1.3rem 1.4rem;margin:1.2rem 0 .8rem;box-shadow:0 14px 30px -16px var(--c)}}
-.verdict *{{color:#fff}} .verdict .txt{{flex:1;min-width:200px}} .verdict b{{display:block;font:800 1.45rem/1.4 Tajawal,sans-serif}} .verdict small{{font-size:.95rem;opacity:.92}}
+.verdict,.grid,.box{{font-family:Tajawal,sans-serif}} .verdict *{{color:#fff}} .verdict .txt{{flex:1;min-width:200px}} .verdict b{{display:block;font:800 1.45rem/1.4 Tajawal,sans-serif}} .verdict small{{font-size:.95rem;opacity:.92}}
 .ring{{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0)}}
 .ring span{{width:72px;height:72px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:800;font-size:1.25rem;direction:ltr}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-bottom:.9rem}}
@@ -36,7 +36,7 @@ st.markdown(f"""<style>
 LOOK = {"good": ("#08785A", "#12A877"), "wait": ("#A85B00", "#D98A0B"), "bad": ("#A8204A", "#DC4A6C")}
 
 def html(x):
-    st.markdown(x, unsafe_allow_html=True)
+    st.html(x)
 
 def verdict(kind, title, sub, percent, center):
     c, c2 = LOOK[kind]
